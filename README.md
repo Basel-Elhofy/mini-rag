@@ -8,4 +8,11 @@ Creating a RAG System from scratch
 
 ####Install Python using MiniConda
 
+##nistalation
+
+###instal the require packages
+
+
+###setup the enviroment variables
+
 
