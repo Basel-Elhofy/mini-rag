@@ -15,4 +15,4 @@ Creating a RAG System from scratch
 
 ###setup the enviroment variables
 
-
+###uvicorn and api creation
