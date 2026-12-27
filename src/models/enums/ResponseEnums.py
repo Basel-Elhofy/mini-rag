@@ -7,3 +7,5 @@ class responsesignal(Enum):
     file_upload_success="success"
     file_upload_failed="failed"
     file_validated_success="file_validate_sucessfully"
+    PROCESSING_SUCCESS="processing_success"
+    PROCESSING_FAILED="processing_failed"
