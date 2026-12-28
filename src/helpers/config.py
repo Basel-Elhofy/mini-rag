@@ -11,6 +11,8 @@ class settings(BaseSettings):
     File_Allowed_Types:list
     File_Max_Size:int
     File_Default_Chunk_Size:int
+    MONGODB_URL:str
+    MONGODB_DATABASE:str
 
     model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
 
