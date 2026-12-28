@@ -1,4 +1,8 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
+
+
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 class settings(BaseSettings):
     APP_NAME:str
@@ -8,7 +12,8 @@ class settings(BaseSettings):
     File_Max_Size:int
     File_Default_Chunk_Size:int
 
-    class Config:
-        env_file=".env"
+    model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
+
+
 def get_settings():
     return settings()
