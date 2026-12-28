@@ -1,10 +1,9 @@
 from .BaseController import BaseController
-from ProjectController import ProjectController
+from .ProjectController import ProjectController
 import os
-from langchain_community.document_loaders import TextLoader
-from langchain_community.document_loaders import PyMuPDFLoader
 from models.enums import ProcessingEnum
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
 class ProcessController(BaseController):
     def __init__(self,project_id:str):
         super().__init__()
@@ -13,9 +12,17 @@ class ProcessController(BaseController):
 
 
     def get_file_extention(self,file_id:str):
-        return os.path.splitext(file_id)(-1)
+        return os.path.splitext(file_id)[1]
 
     def get_file_loader(self,file_id:str):
+        try:
+            from langchain_community.document_loaders import TextLoader
+            from langchain_community.document_loaders import PyMuPDFLoader
+        except ImportError as exc:
+            raise RuntimeError(
+                "Missing document-processing dependencies. Install requirements.txt."
+            ) from exc
+
         file_ext = self.get_file_extention(file_id=file_id)
         file_path=os.path.join(self.project_path,file_id)
         if file_ext == ProcessingEnum.TXT.value:
@@ -31,9 +38,16 @@ class ProcessController(BaseController):
         return loader.load()
 
     def Process_file_content(self,file_content:list,chunck_size:int=100,overlap_size:int=20):
+        try:
+            from langchain_text_splitters import RecursiveCharacterTextSplitter
+        except ImportError as exc:
+            raise RuntimeError(
+                "Missing document-processing dependencies. Install requirements.txt."
+            ) from exc
+
         text_splitter=RecursiveCharacterTextSplitter(
-            chunck_size=chunck_size,
-            overlap_size=overlap_size,
+            chunk_size=chunck_size,
+            chunk_overlap=overlap_size,
             length_function=len,
         )
 
